@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Hotel Management System",
+      "type": "shell",
+      "command": "until [ -f ~/.hotel-ready ] && (echo > /dev/tcp/127.0.0.1/3306) 2>/dev/null; do echo 'Setting up MySQL (first launch takes 1-2 min)...'; sleep 3; done; java -cp ~/mysql-connector-j.jar HotelManagementSystem.java",
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    }
+  ]
+}
