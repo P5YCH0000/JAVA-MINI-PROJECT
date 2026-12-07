@@ -1,0 +1,15 @@
+{
+  "name": "Hotel Management System (Java 21 + MySQL 8)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": { "version": "21" }
+  },
+  "postCreateCommand": "curl -fsSL https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.4.0/mysql-connector-j-8.4.0.jar -o ~/mysql-connector-j.jar && sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq mysql-server && (sudo service mysql start || true) && until sudo mysqladmin ping --silent; do sleep 1; done && sudo mysql -e \"ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY ''\" && touch ~/.hotel-ready",
+  "postStartCommand": "sudo service mysql start || true",
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack"],
+      "settings": { "task.allowAutomaticTasks": "on" }
+    }
+  }
+}
