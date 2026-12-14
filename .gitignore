@@ -1,0 +1,8 @@
+*.class
+*.jar
+.DS_Store
+out/
+lib/
+
+.venv/
+__pycache__/
